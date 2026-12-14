@@ -1,1 +1,34 @@
 @import 'tailwindcss';
+
+@theme {
+  --font-pixel: 'Press Start 2P', monospace;
+  --font-sans: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --color-cq-bg: var(--cq-bg);
+  --color-cq-surface: var(--cq-surface);
+  --color-cq-elevated: var(--cq-surface-elevated);
+  --color-cq-muted-surface: var(--cq-surface-muted);
+
+  --color-cq-text: var(--cq-text-primary);
+  --color-cq-secondary: var(--cq-text-secondary);
+  --color-cq-muted: var(--cq-text-muted);
+
+  --color-cq-border: var(--cq-border);
+  --color-cq-border-subtle: var(--cq-border-subtle);
+
+  --color-cq-primary: var(--cq-primary);
+  --color-cq-primary-fg: var(--cq-primary-fg);
+
+  --color-cq-open: var(--cq-open-green);
+  --color-cq-open-bg: var(--cq-open-green-bg);
+  --color-cq-open-fg: var(--cq-open-green-fg);
+
+  --color-cq-closed: var(--cq-closed-red);
+  --color-cq-closed-bg: var(--cq-closed-red-bg);
+  --color-cq-closed-fg: var(--cq-closed-red-fg);
+
+  --color-cq-xp: var(--cq-gold-xp);
+  --color-cq-xp-bg: var(--cq-gold-xp-bg);
+  --color-cq-xp-fg: var(--cq-gold-xp-fg);
+}

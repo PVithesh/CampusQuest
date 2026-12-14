@@ -1,6 +1,6 @@
 import { APP_NAME } from '@campusquest/shared';
 import { useEffect, useState } from 'react';
-import Navbar, { type TabId, type UserRole } from './components/Navbar';
+import Navbar, { type TabId, type ThemeMode, type UserRole } from './components/Navbar';
 import AdminPage from './features/admin/AdminPage';
 import EatsPage from './features/eats/EatsPage';
 import ExplorePage from './features/explore/ExplorePage';
@@ -10,6 +10,7 @@ import ProfilePage from './features/profile/ProfilePage';
 interface AppProps {
   initialPath?: string;
   initialRole?: UserRole;
+  initialTheme?: ThemeMode;
 }
 
 const VALID_TABS: ReadonlySet<string> = new Set<TabId>([
@@ -41,9 +42,32 @@ function getBrowserPath(fallback?: string): string {
   return '/explore';
 }
 
-export default function App({ initialPath, initialRole = 'student' }: AppProps) {
+function getInitialTheme(fallback?: ThemeMode): ThemeMode {
+  if (fallback !== undefined) {
+    return fallback;
+  }
+  if (typeof window !== 'undefined') {
+    const saved = window.localStorage.getItem('cq-theme');
+    if (saved === 'day' || saved === 'night') {
+      return saved;
+    }
+  }
+  return 'day';
+}
+
+export default function App({ initialPath, initialRole = 'student', initialTheme }: AppProps) {
   const [role, setRole] = useState<UserRole>(initialRole);
+  const [theme, setTheme] = useState<ThemeMode>(() => getInitialTheme(initialTheme));
   const [pathname, setPathname] = useState<string>(() => getBrowserPath(initialPath));
+
+  useEffect(() => {
+    if (typeof document !== 'undefined') {
+      document.documentElement.setAttribute('data-theme', theme);
+    }
+    if (typeof window !== 'undefined') {
+      window.localStorage.setItem('cq-theme', theme);
+    }
+  }, [theme]);
 
   useEffect(() => {
     if (typeof window === 'undefined') {
@@ -81,6 +105,10 @@ export default function App({ initialPath, initialRole = 'student' }: AppProps) 
     }
   };
 
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === 'day' ? 'night' : 'day'));
+  };
+
   const renderPage = () => {
     switch (activeTab) {
       case 'explore':
@@ -97,16 +125,21 @@ export default function App({ initialPath, initialRole = 'student' }: AppProps) 
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
+    <div
+      data-theme={theme}
+      className="min-h-screen bg-cq-bg text-cq-text transition-colors duration-150"
+    >
       <Navbar
         appName={APP_NAME}
         activeTab={activeTab}
         role={role}
+        theme={theme}
         onNavigate={navigate}
         onRoleChange={handleRoleChange}
+        onToggleTheme={toggleTheme}
       />
 
-      <main className="mx-auto max-w-5xl px-4 pt-5 pb-24 sm:px-6 md:pb-10">{renderPage()}</main>
+      <main className="mx-auto max-w-5xl px-3 pt-5 pb-24 sm:px-6 md:pb-12">{renderPage()}</main>
     </div>
   );
 }

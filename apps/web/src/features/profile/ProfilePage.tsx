@@ -1,4 +1,5 @@
 import type { UserRole } from '../../components/Navbar';
+import RetroCard from '../../components/RetroCard';
 
 interface ProfilePageProps {
   role: UserRole;
@@ -6,20 +7,30 @@ interface ProfilePageProps {
 
 export default function ProfilePage({ role }: ProfilePageProps) {
   return (
-    <section className="space-y-4">
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-        <span className="inline-flex rounded-full bg-sky-50 px-2.5 py-0.5 text-xs font-medium text-sky-700">
-          /profile
-        </span>
-        <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900">Explorer Profile</h2>
-        <p className="mt-1 text-sm text-slate-600">
+    <section className="space-y-5">
+      <RetroCard
+        badge="/profile"
+        variant="xp"
+        headerRight={<span className="cq-pixel-badge bg-cq-xp text-white">120 XP</span>}
+      >
+        <h2 className="font-pixel text-base leading-relaxed text-cq-text sm:text-xl">
+          Explorer Profile
+        </h2>
+        <p className="mt-2 text-sm leading-relaxed text-cq-secondary sm:text-base">
           Track earned XP, discovered campus pins, and saved food spots.
         </p>
-        <div className="mt-4 inline-flex items-center gap-2 rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-medium text-slate-700">
-          <span>Active Role:</span>
-          <span className="font-semibold capitalize text-indigo-700">{role}</span>
+
+        <div className="mt-4 flex flex-wrap items-center gap-2.5">
+          <div className="inline-flex items-center gap-2 border-2 border-cq-border bg-cq-surface px-3 py-1.5 text-xs font-medium text-cq-text">
+            <span>Active Role:</span>
+            <span className="font-pixel text-[10px] uppercase text-cq-primary">{role}</span>
+          </div>
+          <div className="inline-flex items-center gap-2 border-2 border-cq-border bg-cq-surface px-3 py-1.5 font-mono text-xs font-semibold text-cq-text">
+            <span>Rank:</span>
+            <span>LVL 02 Jhalwa Scout</span>
+          </div>
         </div>
-      </div>
+      </RetroCard>
     </section>
   );
 }
